@@ -1,13 +1,19 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router";
 
 function Register() {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [isLoading, setIsloading] = useState(true);
+    const [isLoading, setIsloading] = useState(false);
     const [isError, setIsError] = useState(null);
+
+    const { login } = useAuth();
+
+    const navigate = useNavigate();
 
     async function SendData(e) {
         e.preventDefault();
@@ -29,23 +35,15 @@ function Register() {
                 email:email,
                 password:password
             });
-            console.log(response);
+            login(response.data.user, response.data.token);
+            navigate("/");
         } catch (err) {
             setIsError("There is an Error unexpected");
         } finally {
             setIsloading(false);
         }
 
-
-
     }
-
-
-
-
-
-
-
 
     return (
         <div className="flex justify-center items-center">
@@ -54,7 +52,7 @@ function Register() {
                 <input className="border border-blue-500 w-full p-2 rounded" type="text" placeholder="Enter your name.." value={name} onChange={(e) => setName(e.target.value)} />
                 <input className="border border-blue-500 w-full p-2 rounded" type="email" placeholder="Enter your email.." value={email} onChange={(e) => setEmail(e.target.value)} />
                 <input className="border border-blue-500 w-full p-2 rounded" type="password" placeholder="Enter your password.." value={password} onChange={(e) => setPassword(e.target.value)} />
-                <button className="w-full bg-blue-700 text-white p-2 rounded">Register</button>
+                <button className="w-full bg-blue-700 text-white p-2 rounded">{isLoading ? 'Register...' : 'Register'}</button>
                 {isError && <p className="text-red-600">{isError}</p>}
             </form>
         </div>

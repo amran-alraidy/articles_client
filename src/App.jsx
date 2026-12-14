@@ -7,6 +7,8 @@ import Articles from './Pages/Articles';
 import ArticleDetails from './Pages/ArticleDetails';
 import Register from './Pages/Register';
 import Login from './Pages/Login';
+import AddArticle from './Pages/AddArticle';
+import EditArticle from './Pages/EditArticle';
 
 function App() {
 
@@ -21,6 +23,8 @@ function App() {
         <Route path="/articles/:id" element={<ArticleDetails />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/add" element={<AddArticle />} />
+        <Route path="/edit" element={<EditArticle />} />
       </Routes>
     </div>
 
